@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkySense — Weather Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=weather-assistant-icon">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">ϟ</span><span>SkySense</span></a>
+    <nav class="side-nav">
+      <button class="nav-item active" aria-label="Dashboard" title="Dashboard" data-view="dashboard" aria-current="page"><img class="nav-icon" src="assets/icons/dashboard.png" alt=""></button>
+      <button class="nav-item" aria-label="Forecast" title="Forecast" data-view="forecast"><img class="nav-icon" src="assets/icons/forecast.png" alt=""></button>
+      <button class="nav-item" aria-label="Weather details" title="Weather details" data-view="weather"><img class="nav-icon" src="assets/icons/weather.png" alt=""></button>
+      <button class="nav-item" aria-label="Locations" title="Locations" data-view="locations"><img class="nav-icon" src="assets/icons/locations.png" alt=""></button>
+      <button class="nav-item" aria-label="Calendar" title="Calendar" data-view="calendar"><img class="nav-icon" src="assets/icons/calendar.png" alt=""></button>
+      <button class="nav-item" aria-label="Settings" title="Settings" id="settingsBtn" data-view="settings"><img class="nav-icon" src="assets/icons/settings.png" alt=""></button>
+    </nav>
+    <button class="collapse-btn" title="Back to top" id="topBtn">↶</button>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="location-label"><span class="pin">●</span><span id="locationName">Tashkent, Uzbekistan</span></div>
+      <form class="search-box" id="searchForm">
+        <span>⌕</span><input id="citySearch" type="search" placeholder="Search city or country..." autocomplete="off" aria-label="Search a city or country">
+        <button type="submit">Search</button>
+      </form>
+      <div class="top-actions">
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="Refresh weather" title="Refresh weather"><img class="refresh-icon" src="assets/icons/weather/refresh-clock.png" alt=""></button>
+        <button class="icon-btn" id="unitBtn" title="Switch °C / °F">°C</button>
+        <button class="icon-btn theme-toggle" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><img class="theme-toggle-icon" id="themeIcon" src="assets/icons/weather/moon.png" alt=""></button>
+        <button class="avatar assistant-trigger" id="assistantToggle" type="button" aria-label="Open weather assistant" aria-controls="assistantPanel" aria-expanded="false" title="Weather assistant"><img src="assets/icons/assistant/assistant-button.png" alt=""></button>
+      </div>
+    </header>
+
+    <div class="content-grid view-screen" data-screen="dashboard">
+      <section class="primary-column">
+        <section class="hero-card" id="dashboard">
+          <div class="current-weather">
+            <div class="temperature-line"><span id="currentTemp">--</span><sup id="currentUnit">°C</sup></div>
+            <div class="today-label">CURRENT WEATHER</div>
+            <h2 id="conditionText">Loading weather…</h2>
+            <p class="muted" id="feelsText">Feels like --°</p>
+            <div class="sun-info"><span><img class="inline-weather-icon" src="assets/icons/weather/sun-theme.png" alt=""> Sunrise <b id="sunrise">--:--</b></span><span><img class="inline-weather-icon" src="assets/icons/weather/moon.png" alt=""> Sunset <b id="sunset">--:--</b></span></div>
+          </div>
+          <div class="forecast-strip" id="forecastStrip">
+            <div class="forecast-mini"><img class="weather-emoji" src="assets/icons/weather/partly-cloudy.png" alt=""><strong>--°</strong><small>Today</small><small class="muted">Loading</small></div>
+            <div class="forecast-mini"><img class="weather-emoji" src="assets/icons/weather/sunny.png" alt=""><strong>--°</strong><small>Tomorrow</small><small class="muted">Forecast</small></div>
+            <div class="forecast-mini"><img class="weather-emoji" src="assets/icons/weather/rain.png" alt=""><strong>--°</strong><small>Day 3</small><small class="muted">Forecast</small></div>
+          </div>
+          <button class="stats-float" data-view="weather"><span>Explore<br>Full Stats</span><b>↗</b></button>
+        </section>
+
+        <div class="section-heading" id="highlights">
+          <div><p class="eyebrow">WEATHER OVERVIEW</p><h2>Today’s Highlights</h2></div>
+          <span class="live-pill"><i></i> LIVE WEATHER</span>
+        </div>
+        <section class="highlights-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><img class="metric-art" src="assets/icons/weather/thermometer.png" alt=""></span><div><h3>Feels Like</h3><p id="feelsCondition">Current sensation</p></div></div><strong id="feelsMetric">--°</strong></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon cyan"><img class="metric-art" src="assets/icons/weather/wind.png" alt=""></span><div><h3>Wind Speed</h3><p id="windCondition">Current wind</p></div></div><strong><span id="windMetric">--</span> <small>km/h</small></strong></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon rain"><img class="metric-art" src="assets/icons/weather/rain.png" alt=""></span><div><h3>Rain Chance</h3><p>Precipitation probability</p></div></div><strong><span id="rainMetric">--</span><small>%</small></strong></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><img class="metric-art" src="assets/icons/weather/humidity.png" alt=""></span><div><h3>Humidity</h3><p id="humidityCondition">Air moisture</p></div></div><strong><span id="humidityMetric">--</span><small>%</small></strong></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange"><img class="metric-art" src="assets/icons/weather/uv.png" alt=""></span><div><h3>UV Index</h3><p id="uvCondition">Sun exposure</p></div></div><strong id="uvMetric">--</strong></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon cloud"><img class="metric-art" src="assets/icons/weather/cloud.png" alt=""></span><div><h3>Cloud Cover</h3><p>Sky coverage</p></div></div><strong><span id="cloudMetric">--</span><small>%</small></strong></article>
+        </section>
+
+        <section class="chart-card" id="forecast">
+          <div class="chart-heading"><div><p class="eyebrow">NEXT HOURS</p><h2>Today’s temperature</h2></div><span class="chart-tag">Hourly forecast</span></div>
+          <div class="chart-wrap"><div class="chart-ylabels"><span>30°</span><span>25°</span><span>20°</span><span>15°</span></div><svg id="tempChart" viewBox="0 0 760 190" preserveAspectRatio="none" role="img" aria-label="Hourly temperature chart"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#6975ff" stop-opacity=".22"/><stop offset="100%" stop-color="#6975ff" stop-opacity="0"/></linearGradient></defs><path id="chartArea" d="" fill="url(#areaFill)"/><path id="chartLine" d="" fill="none" stroke="#6673f4" stroke-width="3" stroke-linecap="round"/><g id="chartDots"></g></svg></div>
+          <div class="chart-times" id="chartTimes"><span>--</span><span>--</span><span>--</span><span>--</span><span>--</span><span>--</span></div>
+        </section>
+      </section>
+
+      <aside class="right-column">
+        <div class="right-heading"><h3>Other Cities</h3><span>WORLD WEATHER</span></div>
+        <section class="city-list" id="cities">
+          <div class="city-card city-london"><div><b>London</b><small>Cloudy</small><small>H: 20° &nbsp; L: 14°</small></div><strong>--°</strong></div>
+          <div class="city-card city-tokyo"><div><b>Tokyo</b><small>Clear sky</small><small>H: 25° &nbsp; L: 18°</small></div><strong>--°</strong></div>
+          <div class="city-card city-dubai"><div><b>Dubai</b><small>Sunny</small><small>H: 36° &nbsp; L: 28°</small></div><strong>--°</strong></div>
+          <div class="city-card city-paris"><div><b>Paris</b><small>Partly cloudy</small><small>H: 22° &nbsp; L: 15°</small></div><strong>--°</strong></div>
+        </section>
+        <section class="sun-card">
+          <div class="sun-card-top"><span><img class="sun-card-icon" src="assets/icons/weather/sunny.png" alt=""></span><small>DAYLIGHT</small></div>
+          <div class="sun-arc"><div class="arc"></div><span class="sun-dot"><img src="assets/icons/weather/sun-theme.png" alt=""></span><strong id="dayLength">--h --m</strong></div>
+          <div class="sun-times"><div><small>Sunrise</small><b id="sunriseSide">--:--</b></div><div><small>Sunset</small><b id="sunsetSide">--:--</b></div></div>
+          <div class="tomorrow-box"><div><small>Sunrise</small><b id="tomorrowSunrise">--:--</b></div><span>Tomorrow</span><div><small>Sunset</small><b id="tomorrowSunset">--:--</b></div></div>
+        </section>
+        <section class="tip-card"><span>✦ SKY SENSE TIP</span><p id="weatherTip">Checking the latest conditions for your city…</p></section>
+      </aside>
+    </div>
+    <section class="view-screen page-view" data-screen="forecast" hidden aria-labelledby="forecastTitle">
+      <div class="page-heading"><div><p class="eyebrow">WEATHER OUTLOOK</p><h1 id="forecastTitle">Forecast</h1><p class="page-subtitle">Hourly and three-day weather for <span data-current-place>Tashkent</span>.</p></div><span class="live-pill"><i></i> LIVE FORECAST</span></div>
+      <section class="chart-card">
+        <div class="chart-heading"><div><p class="eyebrow">NEXT HOURS</p><h2>Hourly temperature</h2></div><span class="chart-tag">Next 12 hours</span></div>
+        <div class="hourly-forecast" id="hourlyForecast"><p class="muted">Loading hourly forecast…</p></div>
+      </section>
+      <div class="section-heading"><div><p class="eyebrow">COMING DAYS</p><h2>Three-day forecast</h2></div></div>
+      <section class="forecast-days" id="forecastDays"><p class="muted">Loading forecast…</p></section>
+    </section>
+    <section class="view-screen page-view" data-screen="weather" hidden aria-labelledby="weatherTitle">
+      <div class="page-heading"><div><p class="eyebrow">RIGHT NOW</p><h1 id="weatherTitle">Weather details</h1><p class="page-subtitle">Current conditions in <span data-current-place>Tashkent</span>.</p></div><span class="live-pill"><i></i> LIVE WEATHER</span></div>
+      <section class="weather-spotlight">
+        <div><p class="eyebrow">CURRENT TEMPERATURE</p><div class="spotlight-temperature"><span id="viewCurrentTemp">--</span><sup id="viewCurrentUnit">°C</sup></div><h2 id="viewCondition">Loading weather…</h2><p id="viewFeels">Feels like --°</p></div>
+        <img class="spotlight-weather-icon" id="viewWeatherIcon" src="assets/icons/weather/partly-cloudy.png" alt="Current weather">
+      </section>
+      <section class="highlights-grid detail-highlights">
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><img class="metric-art" src="assets/icons/weather/thermometer.png" alt=""></span><div><h3>Feels Like</h3><p id="viewFeelsCondition">Current sensation</p></div></div><strong id="viewFeelsMetric">--°</strong></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon cyan"><img class="metric-art" src="assets/icons/weather/wind.png" alt=""></span><div><h3>Wind Speed</h3><p id="viewWindCondition">Current wind</p></div></div><strong><span id="viewWindMetric">--</span> <small>km/h</small></strong></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon rain"><img class="metric-art" src="assets/icons/weather/rain.png" alt=""></span><div><h3>Rain Chance</h3><p>Precipitation probability</p></div></div><strong><span id="viewRainMetric">--</span><small>%</small></strong></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><img class="metric-art" src="assets/icons/weather/humidity.png" alt=""></span><div><h3>Humidity</h3><p id="viewHumidityCondition">Air moisture</p></div></div><strong><span id="viewHumidityMetric">--</span><small>%</small></strong></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon orange"><img class="metric-art" src="assets/icons/weather/uv.png" alt=""></span><div><h3>UV Index</h3><p id="viewUvCondition">Sun exposure</p></div></div><strong id="viewUvMetric">--</strong></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-icon cloud"><img class="metric-art" src="assets/icons/weather/cloud.png" alt=""></span><div><h3>Cloud Cover</h3><p>Sky coverage</p></div></div><strong><span id="viewCloudMetric">--</span><small>%</small></strong></article>
+      </section>
+      <section class="tip-card page-tip"><span>✦ SKY SENSE TIP</span><p id="viewWeatherTip">Checking the latest conditions for your city…</p></section>
+    </section>
+    <section class="view-screen page-view" data-screen="locations" hidden aria-labelledby="locationsTitle">
+      <div class="page-heading"><div><p class="eyebrow">EXPLORE THE WORLD</p><h1 id="locationsTitle">Weather globe</h1><p class="page-subtitle">Select a country on the globe or choose one from the full list.</p></div><span class="country-count" id="countryCount">Loading countries…</span></div>
+      <div class="locations-layout">
+        <section class="globe-card">
+          <div class="globe-toolbar"><span class="globe-live"><i></i> CURRENT LOCATION</span><button class="globe-reset" id="globeReset" type="button">Reset globe</button></div>
+          <canvas id="globeCanvas" role="img" aria-label="Interactive globe showing country borders; select a country to see its weather"></canvas>
+          <p class="globe-hint">Drag to rotate · Select a country to see its weather</p>
+        </section>
+        <aside class="location-info-card">
+          <label for="countrySelect">Choose a country</label>
+          <select id="countrySelect"><option value="">Loading country list…</option></select>
+          <div class="location-result">
+            <p class="eyebrow">SELECTED PLACE</p><h2 id="globeSelectedName">Tashkent, Uzbekistan</h2>
+            <div class="location-temperature"><span id="globeTemperature">--</span><sup id="globeUnit">°C</sup></div>
+            <p id="globeCondition" class="muted">Loading current weather…</p>
+          </div>
+          <p class="location-note">Live weather is provided for the selected place. Search any city or country in the bar above.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="view-screen page-view" data-screen="calendar" hidden aria-labelledby="calendarTitle">
+      <div class="page-heading"><div><p class="eyebrow">PLAN AHEAD</p><h1 id="calendarTitle">Weather calendar</h1><p class="page-subtitle">Daily conditions for <span data-current-place>Tashkent</span>.</p></div></div>
+      <section class="calendar-grid" id="calendarDays"><p class="muted">Loading forecast…</p></section>
+    </section>
+    <section class="view-screen page-view" data-screen="settings" hidden aria-labelledby="settingsTitle">
+      <div class="page-heading"><div><p class="eyebrow">PERSONALIZE YOUR VIEW</p><h1 id="settingsTitle">Settings</h1><p class="page-subtitle">Choose how SkySense displays your weather.</p></div></div>
+      <section class="settings-list">
+        <div class="setting-row"><div><h2>Temperature units</h2><p>Choose Celsius or Fahrenheit.</p></div><button class="setting-control" id="settingsUnitBtn" type="button">Switch to °F</button></div>
+        <div class="setting-row"><div><h2>Color theme</h2><p>Switch between the light and dark appearance.</p></div><button class="setting-control" id="themeModeBtn" type="button">Enable dark mode</button></div>
+        <div class="setting-row"><div><h2>Home city</h2><p>Return to your starting location.</p></div><button class="setting-control" id="homeCityBtn" type="button">Tashkent, Uzbekistan</button></div>
+      </section>
+    </section>
+    <footer>SkySense <span>•</span> Weather insights for every day <span class="footer-right">Data: Open-Meteo</span></footer>
+  </main>
+</div>
+<aside class="assistant-panel" id="assistantPanel" aria-label="Weather assistant" hidden>
+  <header class="assistant-header">
+    <img class="assistant-logo" src="assets/icons/assistant/sparkle-blue.png" alt="">
+    <div><strong>SkySense</strong><small>Ob-havo yordamchisi · English too</small></div>
+    <button class="assistant-close" id="assistantClose" type="button" aria-label="Close weather assistant">×</button>
+  </header>
+  <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite">
+    <p class="assistant-message assistant-reply">Salom! Shahar yoki davlat nomini yozing — hozirgi haroratini topib beraman. Masalan: “Tailand necha gradus?”</p>
+  </div>
+  <form class="assistant-form" id="assistantForm">
+    <input id="assistantInput" type="text" autocomplete="off" placeholder="Masalan: Tailand necha gradus?" aria-label="Ask about weather">
+    <button type="submit" aria-label="Send question">➤</button>
+  </form>
+  <p class="assistant-source">Jonli ma’lumot · Open-Meteo</p>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/world-countries.js?v=world-50m-lite"></script>
+<script src="app.js?v=weather-assistant"></script>
+</body>
+</html>
